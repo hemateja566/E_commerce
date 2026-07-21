@@ -12,13 +12,14 @@ import razorpay
 import hmac
 import hashlib
 from flask import jsonify
-
+from dotenv import load_dotenv
+load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = "secret_key"
+app.secret_key = os.environ.get("SECRET_KEY", "dev_secret")
 
-RAZORPAY_KEY_ID = "rzp_test_T4d7ApL4DhZ77L"
-RAZORPAY_KEY_SECRET = "l5ACu3cPaMYtZIO2rrel3JTz"
+RAZORPAY_KEY_ID = os.environ.get("RAZORPAY_KEY_ID")
+RAZORPAY_KEY_SECRET = os.environ.get("RAZORPAY_KEY_SECRET")
 
 client = razorpay.Client(
     auth=(RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET)
@@ -31,10 +32,11 @@ os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
 # Database Connection
 conn = mysql.connector.connect(
-    host="localhost",
-    user="root",
-    password="root",
-    database="e_commerce"
+    host=os.environ.get("DB_HOST"),
+    user=os.environ.get("DB_USER"),
+    password=os.environ.get("DB_PASSWORD"),
+    database=os.environ.get("DB_NAME"),
+    port=int(os.environ.get("DB_PORT", 3306))
 )
 
 cursor = conn.cursor()
@@ -43,8 +45,8 @@ cursor = conn.cursor()
 
 def send_otp(email, otp):
 
-    sender_email = "htre2004@gmail.com"
-    sender_password = "axmpzcpdvkhwwdka"
+    sender_email = os.environ.get("EMAIL")
+    sender_password = os.environ.get("EMAIL_PASSWORD")
 
     msg = EmailMessage()
 
@@ -944,5 +946,5 @@ def download_invoice(order_id):
 
 # ---------------- RUN APP ---------------- #
 
-if __name__ == '__main__':
-    app.run(debug=True)
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
