@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Success</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg, #11998e, #38ef7d);
+        }
+
+        .success-card{
+            background:white;
+            padding:50px;
+            width:500px;
+            max-width:90%;
+            text-align:center;
+            border-radius:20px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.2);
+            animation:fadeIn 0.8s ease-in-out;
+        }
+
+        .success-icon{
+            font-size:80px;
+            margin-bottom:20px;
+        }
+
+        h1{
+            color:#28a745;
+            margin-bottom:15px;
+        }
+
+        p{
+            color:#666;
+            font-size:18px;
+            margin-bottom:30px;
+        }
+
+        .btn{
+            display:inline-block;
+            text-decoration:none;
+            background:#28a745;
+            color:white;
+            padding:12px 25px;
+            border-radius:8px;
+            font-size:16px;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:#218838;
+            transform:translateY(-2px);
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="success-card">
+
+    <div class="success-icon">
+        ✅
+    </div>
+
+    <h1>Payment Successful</h1>
+
+    <p>
+        Your order has been placed successfully.
+        Thank you for shopping with us!
+    </p>
+
+    <a href="/my_orders" class="btn">
+        📦 View My Orders
+    </a>
+
+</div>
+
+</body>
+</html>

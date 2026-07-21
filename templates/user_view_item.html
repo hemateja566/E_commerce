@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product[1] }}</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+            padding:20px;
+        }
+
+        .product-container{
+            background:white;
+            width:900px;
+            max-width:100%;
+            border-radius:15px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.15);
+            overflow:hidden;
+            display:flex;
+            flex-wrap:wrap;
+        }
+
+        .image-section{
+            flex:1;
+            min-width:300px;
+            text-align:center;
+            padding:30px;
+            background:#fafafa;
+        }
+
+        .image-section img{
+            width:100%;
+            max-width:350px;
+            border-radius:10px;
+        }
+
+        .details-section{
+            flex:1;
+            min-width:300px;
+            padding:40px;
+        }
+
+        .details-section h2{
+            color:#333;
+            margin-bottom:20px;
+        }
+
+        .price{
+            font-size:28px;
+            font-weight:bold;
+            color:#e74c3c;
+            margin-bottom:20px;
+        }
+
+        .description{
+            color:#555;
+            line-height:1.8;
+            margin-bottom:30px;
+        }
+
+        .btn{
+            display:inline-block;
+            text-decoration:none;
+            background:#3498db;
+            color:white;
+            padding:12px 25px;
+            border-radius:8px;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:#2980b9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="product-container">
+
+    <div class="image-section">
+        <img src="{{ url_for('static',
+        filename='images/' + product[4]) }}"
+        alt="{{ product[1] }}">
+    </div>
+
+    <div class="details-section">
+
+        <h2>{{ product[1] }}</h2>
+
+        <p class="price">
+            ₹ {{ product[3] }}
+        </p>
+
+        <p class="description">
+            <strong>Description:</strong><br><br>
+            {{ product[2] }}
+        </p>
+
+        <a href="/user_dashboard" class="btn">
+            ← Back to Products
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
